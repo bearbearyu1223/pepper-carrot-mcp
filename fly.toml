@@ -1,0 +1,22 @@
+# Independent HTTPS deploy for the MCP server — separate Fly app from the backend.
+app = 'pepper-carrot-mcp'
+primary_region = 'iad'
+
+[build]
+
+[env]
+  PCC_API_BASE_URL = 'https://pepper-carrot-ai-flipbook-workshop.fly.dev'
+  PCC_HOST = '0.0.0.0'
+  PCC_PORT = '8080'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '512mb'
